@@ -89,6 +89,12 @@ class App extends Component {
       }));
     }, 500);
     this.setState({ fieldsBlinker, isEnded: true, isStarted: false, isPaused: false });
+    this.tellEmbeddingPage();
+  };
+
+  tellEmbeddingPage = () => {
+    if (window.parent === window) return;
+    window.parent.postMessage({ source: 'pip-boy-timer', event: 'zero' }, '*');
   };
 
   timerHandler = (timer) => {
